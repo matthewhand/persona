@@ -51,7 +51,8 @@
     "dist:linux": "npm run build && node scripts/build-linux.cjs",
     "dist:appimage": "npm run build && electron-builder --linux AppImage --publish never",
     "dist:windows": "npm run native:build && npm run native:test && npm run build && electron-builder --win nsis --publish never",
-    "dist:mac": "npm run native:build && npm run native:test && npm run build && electron-builder --mac dmg zip --publish never"
+    "dist:mac": "npm run native:build && npm run native:test && npm run build && electron-builder --mac dmg zip --publish never",
+    "prebuild": "patch-package --error-on-fail"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -83,7 +84,8 @@
     "typescript-eslint": "^8.46.4",
     "vite": "^7.3.8",
     "vitest": "^4.1.12",
-    "wait-on": "^9.0.3"
+    "wait-on": "^9.0.3",
+    "patch-package": "8.0.1"
   },
   "build": {
     "appId": "com.xikhar.persona",
@@ -174,6 +176,7 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.9"
+    "minimatch@>=7.0.0 <11.0.1": "11.0.9",
+    "tar": "8.1.1"
   }
 }
